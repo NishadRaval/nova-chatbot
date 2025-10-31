@@ -1,0 +1,6 @@
+# Ignore local development files
+.env
+.DS_Store
+
+# Ignore Node.js modules (good practice)
+node_modules

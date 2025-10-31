@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova AI</title>
+    
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    
+    <script src="script.js" defer></script>
+</head>
+<body>
+    
+    <div class="app-container" id="app-container">
+
+        <nav class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <button class="new-chat-btn" id="new-chat-btn">
+                    <span class="icon">+</span>
+                    <span class="text">New Chat</span>
+                </button>
+            </div>
+            
+            <div class="chat-history">
+                <h3>History</h3>
+                <!-- History items will be added by JS -->
+            </div>
+            
+            <div class="sidebar-footer">
+                <button class="footer-btn" id="clear-chats-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9.75L14.25 12m0 0l2.25 2.25M14.25 12l2.25-2.25M14.25 12L12 14.25m-2.58 4.92l-6.375-6.375a1.125 1.125 0 010-1.59L9.42 4.83c.211-.211.498-.33.796-.33H19.5a2.25 2.25 0 012.25 2.25v10.5a2.25 2.25 0 01-2.25 2.25h-9.284c-.298 0-.585-.119-.796-.33z" /></svg>
+                    <span class="text">Clear All</span>
+                </button>
+                
+                <a href="#" class="footer-btn" onclick="return false;">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-1.007 1.11-1.226.55-.218 1.19-.244 1.705-.14a48.112 48.112 0 015.472 1.025c.599.213 1.096.626 1.417 1.183.32.556.417 1.22.27 1.811l-3.08 9.24a1.5 1.5 0 01-1.417 1.055H10.5a1.5 1.5 0 01-1.417-1.055L6.003 7.57a1.5 1.5 0 01.27-1.811C6.58 5.174 7.076 4.76 7.675 4.548a48.112 48.112 0 015.472-1.025c.516-.098 1.156-.072 1.705.14.55.219 1.02.684 1.11 1.226m-1.745 4.88l-1.106-3.318a.75.75 0 00-1.413 0l-1.106 3.318a.75.75 0 101.413 0zM12 11.25a.75.75 0 01.75.75v3a.75.75 0 01-1.5 0v-3a.75.75 0 01.75-.75z" /></svg>
+                    <span class="text">Updates & FAQ</span>
+                </a>
+                <a href="#" class="footer-btn" onclick="return false;">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-1.007 1.11-1.226.55-.218 1.19-.244 1.705-.14a48.112 48.112 0 015.472 1.025c.599.213 1.096.626 1.417 1.183.32.556.417 1.22.27 1.811l-3.08 9.24a1.5 1.5 0 01-1.417 1.055H10.5a1.5 1.5 0 01-1.417-1.055L6.003 7.57a1.5 1.5 0 01.27-1.811C6.58 5.174 7.076 4.76 7.675 4.548a48.112 48.112 0 015.472-1.025c.516-.098 1.156-.072 1.705.14.55.219 1.02.684 1.11 1.226m-1.745 4.88l-1.106-3.318a.75.75 0 00-1.413 0l-1.106 3.318a.75.75 0 101.413 0zM12 11.25a.75.75 0 01.75.75v3a.75.75 0 01-1.5 0v-3a.75.75 0 01.75-.75z" /></svg>
+                    <span class="text">Get Help</span>
+                </a>
+                
+                <div class="mode-toggle-switch">
+                    <span class="icon sun">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-6.364-.386l1.591-1.591M3 12H.75m.386-6.364l1.591 1.591M12 12a2.25 2.25 0 00-2.25 2.25v.01c0 .317.067.618.191.895a2.25 2.25 0 004.118 0c.124-.277.191-.578.191-.895v-.01A2.25 2.25 0 0012 12z" /></svg>
+                    </span>
+                    <label class="switch">
+                        <input type="checkbox" id="mode-toggle-checkbox">
+                        <span class="slider round"></span>
+                    </label>
+                    <span class="icon moon">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" /></svg>
+                    </span>
+                </div>
+            </div>
+            
+            <button id="sidebar-toggle-btn" class="icon-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" /></svg>
+            </button>
+        </nav>
+
+        <main class="chat-area">
+            
+            <div class="chat-header-mobile">
+                <button id="menu-toggle-btn" class="icon-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" /></svg>
+                </button>
+                <h3>Nova</h3>
+            </div>
+
+            <div class="welcome-screen" id="welcome-screen">
+                <div class="welcome-logo">N</div>
+                <h1>Welcome to Nova</h1>
+                <p class="tagline">Your partner in thought, code, and creativity.</p>
+                
+                <div class="quick-start">
+                    <h3>Quick Start</h3>
+                    <ul>
+                        <li>
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M18.375 12.739l-7.693 7.693a4.5 4.5 0 01-6.364-6.364l10.94-10.94A3.375 3.375 0 1116.5 7.5l-7.693 7.693a2.25 2.25 0 01-3.182-3.182l5.69-5.69a.75.75 0 011.061 1.06l-5.69 5.69a.75.75 0 001.06 1.061l7.693-7.693a4.5 4.5 0 016.364 6.364l-10.94 10.94A3.375 3.375 0 115.25 16.5l7.693-7.693a.75.75 0 011.06 1.06l-7.693 7.693a2.25 2.25 0 01-3.182-3.182l10.94-10.94a4.5 4.5 0 116.364 6.364L12 18.375" />
+                            </svg>
+                            <span>Click the paperclip to attach an image and ask about it.</span>
+                        </li>
+                        <li>
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5" />
+                            </svg>
+                            <span>Get code snippets with full syntax highlighting.</span>
+                        </li>
+                        <li>
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0011.667 0l3.181-3.183m-4.991-1.061V6.644M2.985 19.644L2.985 6.644m18.03 0L12 21.75 2.985 6.644M21.015 19.644L12 14.03 2.985 19.644" />
+                            </svg>
+                            <span>Your conversations are automatically saved to the history.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="chat-window" id="chat-window">
+                <!-- Messages will be added here dynamically -->
+            </div>
+
+            <!-- --- UPDATED: Chat Input Area --- -->
+            <div class="chat-input-area">
+                
+                <!-- NEW: Stop Generating Button Container -->
+                <div id="streaming-controls" class="hidden">
+                    <button id="stop-generating-btn">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 9.75l4.5 4.5m0-4.5l-4.5 4.5M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        Stop Generating
+                    </button>
+                </div>
+
+                <div id="image-preview-container"></div>
+                <form class="chat-input-form" id="chat-form">
+                    <button type="button" class="icon-btn" id="attach-btn">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M18.375 12.739l-7.693 7.693a4.5 4.5 0 01-6.364-6.364l10.94-10.94A3.375 3.375 0 1116.5 7.5l-7.693 7.693a2.25 2.25 0 01-3.182-3.182l5.69-5.69a.75.75 0 011.061 1.06l-5.69 5.69a.75.75 0 001.06 1.061l7.693-7.693a4.5 4.5 0 016.364 6.364l-10.94 10.94A3.375 3.375 0 115.25 16.5l7.693-7.693a.75.75 0 011.06 1.06l-7.693 7.693a2.25 2.25 0 01-3.182-3.182l10.94-10.94a4.5 4.5 0 116.364 6.364L12 18.375" />
+                        </svg>
+                    </button>
+                    <input type="text" id="chat-input" placeholder="Ask me anything..." autocomplete="off">
+                    <button type="submit" id="send-btn">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.875L6 12z" />
+                        </svg>
+                    </button>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <input type="file" id="file-input" accept="image/*" style="display: none;">
+
+</body>
+</html>
