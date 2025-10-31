@@ -1,5 +1,5 @@
 /* --- FONT IMPORT --- */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display.swap');
 
 /* --- CSS VARIABLES (THEMING) --- */
 :root {
@@ -54,8 +54,11 @@ body.dark-mode {
 }
 
 html, body {
-    height: 100%;
-    overflow: hidden;
+    /* --- --- --- --- --- --- --- --- --- --- --- --- */
+    /* --- UPDATED: This is the main fix --- */
+    /* --- --- --- --- --- --- --- --- --- --- --- --- */
+    height: 100dvh; /* Use dynamic viewport height */
+    overflow: hidden; /* Prevent body scrolling */
 }
 
 body {
@@ -102,7 +105,9 @@ button, a {
 .app-container {
     display: flex;
     width: 100%;
-    height: 100%;
+    /* --- UPDATED --- */
+    height: 100%; /* This will now inherit 100dvh */
+    overflow: hidden;
 }
 
 /* --- SIDEBAR --- */
@@ -386,7 +391,10 @@ body.sidebar-minimized .footer-btn {
     flex-grow: 1;
     display: flex;
     flex-direction: column;
-    height: 100vh;
+    /* --- --- --- --- --- --- --- --- --- --- --- --- */
+    /* --- UPDATED: This is the second main fix --- */
+    /* --- --- --- --- --- --- --- --- --- --- --- --- */
+    height: 100%; /* Inherit 100dvh from body */
     background-color: var(--c-bg-primary);
     transition: background-color var(--transition-speed) ease;
 }
@@ -399,6 +407,7 @@ body.sidebar-minimized .footer-btn {
     background-color: var(--c-bg-primary);
     align-items: center;
     gap: 1rem;
+    flex-shrink: 0; /* NEW: Ensure header doesn't shrink */
 }
 .chat-header-mobile h3 {
     font-weight: 600;
@@ -414,6 +423,7 @@ body.sidebar-minimized .footer-btn {
     align-items: center;
     text-align: center;
     padding: 2rem;
+    overflow-y: auto; /* NEW: Allow scrolling if content is too tall */
 }
 .welcome-logo {
     width: 72px;
@@ -540,6 +550,7 @@ body.sidebar-minimized .footer-btn {
     border-top: 1px solid var(--c-border);
     background-color: var(--c-bg-primary);
     transition: background-color var(--transition-speed) ease, border-color var(--transition-speed) ease;
+    flex-shrink: 0; /* NEW: Ensure input area doesn't shrink */
 }
 .chat-input-form {
     display: flex;
@@ -633,6 +644,13 @@ body.dark-mode #send-btn:hover { background-color: #3f9aff; }
         font-size: 1rem;
         margin-bottom: 2rem;
     }
+    /* NEW: Make chat input smaller on mobile */
+    .chat-input-area {
+        padding: 0.75rem 1rem;
+    }
+    .chat-window {
+        padding: 1rem;
+    }
 }
 
 
@@ -640,6 +658,8 @@ body.dark-mode #send-btn:hover { background-color: #3f9aff; }
 .prose {
     line-height: 1.6;
     color: var(--c-bot-msg-text);
+    /* NEW: Fix word break issue */
+    word-wrap: break-word;
 }
 .prose p {
     margin-bottom: 1rem;
@@ -692,6 +712,7 @@ body.dark-mode .prose strong {
     font-family: 'Courier New', Courier, monospace;
     font-size: 0.9em;
     color: var(--c-text-primary);
+    word-wrap: break-word; /* NEW: Fix word break */
 }
 body.dark-mode .prose code {
     color: var(--c-text-primary);
@@ -746,6 +767,13 @@ body:not(.dark-mode) .copy-btn:hover {
 #image-preview-container {
     padding: 0 1.25rem 0.75rem 1.25rem; 
 }
+/* NEW: Make padding smaller on mobile */
+@media (max-width: 768px) {
+    #image-preview-container {
+        padding: 0 1rem 0.75rem 1rem;
+    }
+}
+
 .preview-thumbnail {
     position: relative;
     display: inline-block;
@@ -810,9 +838,7 @@ body:not(.dark-mode) .copy-btn:hover {
 }
 
 
-/* --- --- --- --- --- --- --- --- --- --- ---
-   --- NEW: Streaming & Stop Button Styles ---
-   --- --- --- --- --- --- --- --- --- --- --- */
+/* --- Streaming & Stop Button Styles --- */
 .hidden {
     display: none !important;
 }
@@ -821,6 +847,10 @@ body:not(.dark-mode) .copy-btn:hover {
     display: flex;
     justify-content: center;
     padding-bottom: 0.75rem;
+    /* NEW: Smaller padding on mobile */
+    @media (max-width: 768px) {
+        padding-bottom: 0.5rem;
+    }
 }
 
 #stop-generating-btn {
